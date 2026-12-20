@@ -1,6 +1,9 @@
-
 pipeline {
     agent any
+
+    environment {
+        PYTHON = 'C:\\Users\\spoor\\AppData\\Local\\Programs\\Python\\Python310\\python.exe'
+    }
 
     stages {
 
@@ -13,7 +16,7 @@ pipeline {
         stage('Check Python') {
             steps {
                 echo 'Checking Python installation'
-                bat 'python --version'
+                bat '"%PYTHON%" --version'
                 bat 'where python'
             }
         }
@@ -21,21 +24,21 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat 'python -m py_compile app.py'
+                bat '"%PYTHON%" -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
-                bat 'python -m unittest app'
+                bat '"%PYTHON%" -m unittest app'
             }
         }
 
         stage('Run Application') {
             steps {
                 echo 'Running Python application'
-                bat 'python app.py'
+                bat '"%PYTHON%" app.py'
             }
         }
     }

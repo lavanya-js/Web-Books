@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -17,7 +18,6 @@ pipeline {
             steps {
                 echo 'Checking Python installation'
                 bat '"%PYTHON%" --version'
-                bat 'where python'
             }
         }
 
